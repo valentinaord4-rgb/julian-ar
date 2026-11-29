@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-escenario AR</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root{--azul:#1A2BD6;--aqua:#9EEDEA;--fondo:#F2F5FA;--tinta:#101634}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo);display:flex;flex-direction:column;min-height:100svh}
+  header{padding:18px 20px 0}
+  h1{margin:0;font-size:clamp(28px,7vw,42px);line-height:1.05;color:var(--azul)}
+  header p{margin:6px 0 0;font-size:15px}
+  model-viewer{flex:1;width:100%;min-height:60svh;background:transparent}
+  .ar-btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);border:0;border-radius:999px;background:var(--azul);color:#fff;
+          font:700 18px/1 system-ui,sans-serif;padding:16px 26px;min-height:52px;white-space:nowrap;box-shadow:0 6px 18px rgba(16,22,52,.25)}
+  .ar-btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+  footer{background:var(--tinta);color:#fff;padding:16px 20px 22px;font-size:15px}
+  footer ol{margin:6px 0 8px;padding-left:20px}
+  footer small{opacity:.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mini-escenario AR</h1>
+  <p>Escena creada en Vectary. Colócala sobre tu mesa con la cámara del celular.</p>
+</header>
+<model-viewer src="escena_julian.glb" alt="Escena 3D creada en Vectary: un producto cilíndrico azul sobre una base, rodeado de cubos"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+  camera-orbit="-20deg 70deg auto" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral">
+  <button slot="ar-button" class="ar-btn">Ver en mi mesa (AR)</button>
+</model-viewer>
+<footer>
+  <ol>
+    <li>Toca <b>Ver en mi mesa (AR)</b> y da permiso a la cámara.</li>
+    <li>Apunta a una mesa o escritorio y mueve el celular despacio.</li>
+    <li>Camina alrededor para ver la escena desde varios ángulos.</li>
+  </ol>
+  <small>Proyecto académico hecho en Vectary por Julián.</small>
+</footer>
+</body>
+</html>
